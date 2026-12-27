@@ -1,0 +1,40 @@
+running egg_info
+creating ../../build/base_functions/base_functions.egg-info
+writing ../../build/base_functions/base_functions.egg-info/PKG-INFO
+writing dependency_links to ../../build/base_functions/base_functions.egg-info/dependency_links.txt
+writing entry points to ../../build/base_functions/base_functions.egg-info/entry_points.txt
+writing requirements to ../../build/base_functions/base_functions.egg-info/requires.txt
+writing top-level names to ../../build/base_functions/base_functions.egg-info/top_level.txt
+writing manifest file '../../build/base_functions/base_functions.egg-info/SOURCES.txt'
+reading manifest file '../../build/base_functions/base_functions.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file '../../build/base_functions/base_functions.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/danmc7/RobotArm/build/base_functions/build
+creating /home/danmc7/RobotArm/build/base_functions/build/lib
+creating /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions
+copying base_functions/InputPos.py -> /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions
+copying base_functions/PositionDriver.py -> /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions
+copying base_functions/__init__.py -> /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions
+running install
+running install_lib
+creating /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions
+copying /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions/InputPos.py -> /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions
+copying /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions/PositionDriver.py -> /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions
+copying /home/danmc7/RobotArm/build/base_functions/build/lib/base_functions/__init__.py -> /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions
+byte-compiling /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions/InputPos.py to InputPos.cpython-310.pyc
+byte-compiling /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions/PositionDriver.py to PositionDriver.cpython-310.pyc
+byte-compiling /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/danmc7/RobotArm/install/base_functions/share/ament_index
+creating /home/danmc7/RobotArm/install/base_functions/share/ament_index/resource_index
+creating /home/danmc7/RobotArm/install/base_functions/share/ament_index/resource_index/packages
+copying resource/base_functions -> /home/danmc7/RobotArm/install/base_functions/share/ament_index/resource_index/packages
+copying package.xml -> /home/danmc7/RobotArm/install/base_functions/share/base_functions
+running install_egg_info
+Copying ../../build/base_functions/base_functions.egg-info to /home/danmc7/RobotArm/install/base_functions/lib/python3.10/site-packages/base_functions-0.0.0-py3.10.egg-info
+running install_scripts
+Installing base_posDriver script to /home/danmc7/RobotArm/install/base_functions/lib/base_functions
+Installing base_posInput script to /home/danmc7/RobotArm/install/base_functions/lib/base_functions
+writing list of installed files to '/home/danmc7/RobotArm/build/base_functions/install.log'

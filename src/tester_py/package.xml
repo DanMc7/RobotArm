@@ -4,7 +4,7 @@
   <name>tester_py</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="danmc7@todo.todo">danmc7</maintainer>
+  <maintainer email="adsdan21@gmail.com">danmc7</maintainer>
   <license>Apache-2.0</license>
 
   <exec_depend>rclpy</exec_depend>

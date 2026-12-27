@@ -14,7 +14,7 @@ setup(
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='danmc7',
-    maintainer_email='danmc7@todo.todo',
+    maintainer_email='adsdan21@gmail.com',
     description='TODO: Package description',
     license='Apache-2.0',
     extras_require={
@@ -24,11 +24,11 @@ setup(
     },
     entry_points={
         'console_scripts': [
-        	'publisher1 = tester_py.PublisherTester:main',
-        	'subscriber1 = tester_py.SubscriberTester:main',
-            'input1 = tester_py.InputTester:main',
-            'motor_commands = tester_py.MotorInput:main',
-            'motor_driver = tester_py.MotorDriver:main',
+        	'test_pub1 = tester_py.PublisherTester:main',
+        	'test_sub1 = tester_py.SubscriberTester:main',
+            'test_stepspeed = tester_py.InputTester:main',
+            'test_step = tester_py.MotorInput:main',
+            'test_driver = tester_py.MotorDriver:main',
         ],
     },
 )

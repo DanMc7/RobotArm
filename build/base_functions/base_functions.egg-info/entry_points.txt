@@ -1,0 +1,4 @@
+[console_scripts]
+base_posDriver = base_functions.PositionDriver:main
+base_posInput = base_functions.InputPos:main
+

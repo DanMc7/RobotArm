@@ -23,9 +23,7 @@ class StepperNode(Node):
         GPIO.output(DIR_PIN, GPIO.HIGH)
 
         self.subscription = self.create_subscription(Int32MultiArray, 'stepper_cmd', self.stepper_cmd_callback, 10)
-        self.get_logger().info(
-            '(steps, stepDelay).'
-        )
+        self.get_logger().info('(steps, stepDelay).')
 
     def stepper_cmd_callback(self, msg):
         steps = msg.data[0]
@@ -35,9 +33,7 @@ class StepperNode(Node):
         GPIO.output(DIR_PIN, direction)
         steps = abs(steps)
 
-        self.get_logger().info(
-            f'Rotating {steps} steps {"CW" if direction == 1 else "CCW"}'
-        )
+        self.get_logger().info(f'Rotating {steps} steps {"CW" if direction == 1 else "CCW"}')
 
         for i in range(steps):
             GPIO.output(STEP_PIN, GPIO.HIGH)
