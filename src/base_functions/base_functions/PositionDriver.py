@@ -33,14 +33,15 @@ class PositionMotorDriver(Node):
 
         direction = GPIO.HIGH if difference >= 0 else GPIO.LOW
         GPIO.output(DIR_PIN, direction)
+        outmsg = Int32()
         for i in range(abs(difference)):
             GPIO.output(STEP_PIN, GPIO.HIGH)
             time.sleep(delay)
             GPIO.output(STEP_PIN, GPIO.LOW)
             time.sleep(delay)
             self.current_pos += 1 if difference >= 0 else -1
-            msg.data = self.current_pos
-            self.pub_current.publish(msg)
+            outmsg.data = self.current_pos
+            self.pub_current.publish(outmsg)
 
     def destroy_node(self):
         GPIO.cleanup()
