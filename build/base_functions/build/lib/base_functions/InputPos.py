@@ -14,8 +14,8 @@ class PositionPublisher(Node):
 
     def timer_callback(self):
         while rclpy.ok():
-            input = input("Enter goal position and speed as format (xx xx): ")
-            inputs = [int(x) for x in input.split()]
+            input1 = input("Enter goal position and speed as format (xx xx): ")
+            inputs = [int(x) for x in input1.split()]
             msg = Int32MultiArray()
             msg.data = inputs
             self.publisher_.publish(msg)
