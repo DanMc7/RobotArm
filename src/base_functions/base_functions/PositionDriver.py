@@ -16,7 +16,7 @@ class PositionMotorDriver(Node):
         self.pub_current = self.create_publisher(Int32, 'current_pos', 10)
         self.sub_current = self.create_subscription(Int32, 'current_pos', self.read_current_pos, 10)
         self.sub_goal = self.create_subscription(Int32MultiArray, 'goal_pos', self.motor_callback, 10)
-        # self.get_logger().info('(position, stepDelay)')
+        # self.get_logger().info('(position, steps/sec)')
 
         GPIO.setmode(GPIO.BCM)
         GPIO.setup(STEP_PIN, GPIO.OUT)
@@ -28,7 +28,7 @@ class PositionMotorDriver(Node):
 
     def motor_callback(self, msg):
         goalPos = msg.data[0]
-        delay = msg.data[1]/1000
+        delay = 1/(2*msg.data[1])
         difference = goalPos - self.current_pos
 
         direction = GPIO.HIGH if difference >= 0 else GPIO.LOW
