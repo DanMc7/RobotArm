@@ -28,7 +28,7 @@ class PositionMotorDriver(Node):
 
     def motor_callback(self, msg):
         goalPos = msg.data[0]
-        kP = 1
+        kP = 10
 
         error = goalPos - self.current_pos        
 
@@ -36,7 +36,7 @@ class PositionMotorDriver(Node):
         GPIO.output(DIR_PIN, direction)
         outmsg = Int32()
         for i in range(abs(error)):
-            error = goalPos - self.current_pos
+            error = abs(goalPos - self.current_pos)
             pValue = kP * error
             motorSpeed = pValue
             motorSpeed = max(100, min(motorSpeed, 2000))
@@ -46,7 +46,7 @@ class PositionMotorDriver(Node):
             time.sleep(delay)
             GPIO.output(STEP_PIN, GPIO.LOW)
             time.sleep(delay)
-            
+
             self.current_pos += 1 if error >= 0 else -1
             outmsg.data = self.current_pos
             self.pub_current.publish(outmsg)
