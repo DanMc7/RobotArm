@@ -10,6 +10,7 @@ setup.py
 ../../build/base_functions/base_functions.egg-info/top_level.txt
 ../../build/base_functions/base_functions.egg-info/zip-safe
 base_functions/InputPos.py
+base_functions/PIDDriver.py
 base_functions/PositionDriver.py
 base_functions/__init__.py
 resource/base_functions

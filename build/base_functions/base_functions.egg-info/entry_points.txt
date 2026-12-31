@@ -1,4 +1,5 @@
 [console_scripts]
+base_PIDDriver = base_functions.PIDDriver:main
 base_posDriver = base_functions.PositionDriver:main
 base_posInput = base_functions.InputPos:main
 

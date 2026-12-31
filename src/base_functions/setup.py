@@ -24,8 +24,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'base_posInput = base_functions.InputPos:main',
+            'base_posInput  = base_functions.InputPos:main',
             'base_posDriver = base_functions.PositionDriver:main',
+            'base_PIDDriver = base_functions.PIDDriver:main',
         ],
     },
 )
