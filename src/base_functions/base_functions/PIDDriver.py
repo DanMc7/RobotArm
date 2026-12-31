@@ -55,7 +55,10 @@ class PositionMotorDriver(Node):
                 motorSpeed = pValue
                 motorSpeed = max(300, min(motorSpeed, 2000))
                 delay = 1/(2*motorSpeed)
-                self.pub_delay.publish(delay)
+                delayMsg = Float32()
+                delayMsg.data = delay
+                self.pub_delay.publish(delayMsg)
+                self.get_logger().info('inshallah we summon the power of Dean')
 
                 GPIO.output(STEP_PIN, GPIO.HIGH)
                 time.sleep(delay)
