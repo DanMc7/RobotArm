@@ -24,6 +24,17 @@ class PositionMotorDriver(Node):
         GPIO.setup(DIR_PIN, GPIO.OUT)
         GPIO.output(DIR_PIN, GPIO.HIGH)
 
+        timer_period = 0.5
+        self.timer = self.create_timer(timer_period, self.timer_callback)
+        self.counter = 0
+
+    def timer_callback(self):
+        msg = String()
+        msg.data = 'Counting: %d' % self.counter
+        self.publisher_.publish(msg)
+        self.get_logger().info('Publishing: "%s"' % msg.data)
+        self.counter += 1
+
     def read_current_pos(self, msg):
         self.current_pos = msg.data
 
@@ -36,22 +47,27 @@ class PositionMotorDriver(Node):
         direction = GPIO.HIGH if error >= 0 else GPIO.LOW
         GPIO.output(DIR_PIN, direction)
         outmsg = Int32()
-        for i in range(abs(error)):
-            error = abs(goalPos - self.current_pos)
-            pValue = kP * error
-            motorSpeed = pValue
-            motorSpeed = max(300, min(motorSpeed, 2000))
-            delay = 1/(2*motorSpeed)
-            self.pub_delay.publish(delay)
+        
+        while(True):
+            for i in range(abs(error)):
+                error = abs(goalPos - self.current_pos)
+                pValue = kP * error
+                motorSpeed = pValue
+                motorSpeed = max(300, min(motorSpeed, 2000))
+                delay = 1/(2*motorSpeed)
+                self.pub_delay.publish(delay)
 
-            GPIO.output(STEP_PIN, GPIO.HIGH)
-            time.sleep(delay)
-            GPIO.output(STEP_PIN, GPIO.LOW)
-            time.sleep(delay)
+                GPIO.output(STEP_PIN, GPIO.HIGH)
+                time.sleep(delay)
+                GPIO.output(STEP_PIN, GPIO.LOW)
+                time.sleep(delay)
 
-            self.current_pos += 1 if error >= 0 else -1
-            outmsg.data = self.current_pos
-            self.pub_current.publish(outmsg)
+                self.current_pos += 1 if error >= 0 else -1
+                outmsg.data = self.current_pos
+                self.pub_current.publish(outmsg)
+            goalPos *= -1
+
+            delay(2)
 
 
     def destroy_node(self):
