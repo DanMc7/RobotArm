@@ -1,8 +1,7 @@
 import time
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int32MultiArray, Int32
-import threading
+from std_msgs.msg import *
 import RPi.GPIO as GPIO
 
 STEP_PIN = 17
@@ -14,6 +13,8 @@ class PositionMotorDriver(Node):
         self.current_pos = 0
         super().__init__('position_motordriver')
         self.pub_current = self.create_publisher(Int32, 'current_pos', 10)
+        self.pub_delay = self.create_publisher(Float32, 'delay', 10)
+
         self.sub_current = self.create_subscription(Int32, 'current_pos', self.read_current_pos, 10)
         self.sub_goal = self.create_subscription(Int32MultiArray, 'goal_pos', self.motor_callback, 10)
         # self.get_logger().info('(position, steps/sec)')
@@ -39,8 +40,9 @@ class PositionMotorDriver(Node):
             error = abs(goalPos - self.current_pos)
             pValue = kP * error
             motorSpeed = pValue
-            motorSpeed = max(100, min(motorSpeed, 2000))
+            motorSpeed = max(300, min(motorSpeed, 2000))
             delay = 1/(2*motorSpeed)
+            self.pub_delay.publish(delay)
 
             GPIO.output(STEP_PIN, GPIO.HIGH)
             time.sleep(delay)
@@ -50,6 +52,7 @@ class PositionMotorDriver(Node):
             self.current_pos += 1 if error >= 0 else -1
             outmsg.data = self.current_pos
             self.pub_current.publish(outmsg)
+
 
     def destroy_node(self):
         GPIO.cleanup()
